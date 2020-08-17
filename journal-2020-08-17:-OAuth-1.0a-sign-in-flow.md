@@ -41,5 +41,14 @@ However that's not what we want.
 - For the request token endpoint, we want `parameterMethod = QueryString`.
 - For the access token endpoint, we want `parameterMethod = AuthorizationHeader`.
 
-At least this is what seems to work. It is nonetheless curious that the Twitter docs are a bit conflicted. For the request token endpoint, see the reference page suggesting headers:
+At least this is what seems to work. It is nonetheless curious that the Twitter docs are a bit conflicted.
 
+For the request token endpoint, see the [reference page](https://developer.twitter.com/en/docs/authentication/api-reference/request_token) suggesting headers:
+
+![image](https://user-images.githubusercontent.com/1837369/90392654-67afe480-e0e3-11ea-96ff-2fdf3e61bda7.png)
+
+... and yet the [guide](https://developer.twitter.com/en/docs/authentication/oauth-1-0a/obtaining-user-access-tokens) is unclear whether they are headers or query-params:
+
+![image](https://user-images.githubusercontent.com/1837369/90392965-f91f5680-e0e3-11ea-93cb-23dca7c13ddb.png)
+
+In the end, it is the query-string params that worked for the request token endpoint. When I use HTTP headers, I keep getting errors (in XML-format HTTP responses) saying my callback URL isn't registered, thought it clearly already is. I even tried non-localhost domain names and port 80; same error, unless I use query-string params.
