@@ -11,7 +11,8 @@ I've had more success today trying to set up TypeScript, Rollup, and ESLint manu
 TypeScript:
 
 - The huge `tsconfig.json` reference page, which I read through slowly, picking the options I want: https://www.typescriptlang.org/tsconfig
-- The JSDoc reference, allowing me to type-check `.js` source files.
+- The JSDoc reference, allowing me to type-check `.js` source files: https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html
+- Type definitions for DOM: https://www.typescriptlang.org/docs/handbook/dom-manipulation.html#documentgetelementbyid
 
 Rollup:
 
