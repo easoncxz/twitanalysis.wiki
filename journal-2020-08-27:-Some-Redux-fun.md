@@ -66,3 +66,25 @@ Elm docs for the update function signature, for reference:
 - [`Browser.element`](https://package.elm-lang.org/packages/elm/browser/1.0.2/Browser#element)
 
 Notice that Redux emphasises that reducers should be pure functions, and should not perform any effects. Ok, well that means effects just have to be performed somewhere else.
+
+# Results
+
+I bumped into many issues, e.g.:
+
+```
+Warning: Render methods should be a pure function of props and state; triggering nested component updates from render is not allowed. If necessary, trigger nested updates in componentDidUpdate.
+```
+
+Turns out it was because I forgot to pass a thunk as an event handler, i.e. missing the `() =>` for some `<button onClick={ () => foobar }>`. Various little issues like this.
+
+In the end though, things worked out, and it appeared that I didn't even need `redux-thunk`: by just using closures in a way that makes sense to me, things just worked.
+
+Initial page view:
+
+![image](https://user-images.githubusercontent.com/1837369/91454198-cab82d00-e8d4-11ea-8d75-b37d1798a723.png)
+
+After clicking the "Start" button, the clock turns green and starts to tick:
+
+![image](https://user-images.githubusercontent.com/1837369/91454420-0a7f1480-e8d5-11ea-9631-198a8bceefaf.png)
+
+That's a decent amount of Redux for one day!
