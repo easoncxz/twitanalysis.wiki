@@ -88,3 +88,8 @@ After clicking the "Start" button, the clock turns green and starts to tick:
 ![image](https://user-images.githubusercontent.com/1837369/91454420-0a7f1480-e8d5-11ea-9631-198a8bceefaf.png)
 
 That's a decent amount of Redux for one day!
+
+Since it's just a two-file implementation, if you download the HTML file and the JS file, serve them up using any HTTP server, you can click through my React/Redux creation too:
+
+- [react-playground.html](https://github.com/easoncxz/twitanalysis/blob/35095f4ada8d37a25ff8b5b2fcb4f642d8701357/frontend-app/react-playground.html)
+- [react-playground.js](https://github.com/easoncxz/twitanalysis/blob/35095f4ada8d37a25ff8b5b2fcb4f642d8701357/frontend-app/react-playground.js)
