@@ -101,7 +101,7 @@ The [`paths`](https://www.typescriptlang.org/tsconfig#paths) option provides som
 and correspondingly in the import site:
 
 ```javascript
-import { foo, bar } from 'foobar-lib/nested/module-two/oh-how-deep';  // Wow, a nonsense module path!
+import { foo, bar } from 'my-foobar-lib/nested/module-two/oh-how-deep';  // Wow, a nonsense module path!
 
 function fooTwice(something) {
   foo(something);
@@ -118,3 +118,32 @@ It is possible to use a workaround library, like the apparently very popular [`t
 - https://github.com/TypeStrong/ts-node/issues/138
 
 In the next section we'll also see some ways in which `baseUrl` and `paths` interplays with NodeJS tooling.
+
+# ES modules on nodejs
+
+In some ways, the browsers are ahead of nodejs in terms of module loading: ES modules Just Work on Firefox now, and yet there are still lots of "experimental" stuff and weird backwards-compatibility roundabouts. I guess it isn't easy to change things when there's a huge ecosystem you need to support as the same party.
+
+It turns out that this NodeJS documentation page nicely and exactly explains all of what I'm wondering about:
+
+- [Modules: ECMAScript modules](https://nodejs.org/docs/latest-v14.x/api/esm.html)
+
+The TL;DR is:
+
+- Use `"type": "module" | "commonjs"` in `package.json` to change the way nodejs handles `.js` source files.
+- Use `.cjs` or `.mjs` extensions to always demand certain modules be handled in certain ways.
+
+It seems like as of NodeJS v14, ES modules are supported everywhere except:
+
+- In the REPL (argh, exactly where I wanted it the most), and
+- In `.js` files if your `package.json` doesn't have `"type": "module"`.
+
+To import ES modules from within a CommonJS module, you need to:
+
+- use the ES `import()` expression to do a dynamic async import, (yes, nodejs makes this ES2015 construct available in CommonJS modules) and
+- pass a string ending in `.mjs` as the _import specifier string_.
+- The imported module is always an object, with possibly a key named `default`.
+
+To import CommonJS modules from within an ES module, you need to:
+
+- always import the entire CommonJS module as an "ES module default import", and
+- pass a string ending in `.cjs` as the _import specifier string_.
