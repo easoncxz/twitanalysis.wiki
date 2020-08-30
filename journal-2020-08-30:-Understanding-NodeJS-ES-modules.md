@@ -34,3 +34,7 @@ However, the other workflow I want to support, instead of just compiling TypeScr
 While I am more-or-less comfortable now about handling ES modules in TypeScript and NodeJS, including back-and-forth compatibility, I know hardly anything about ts-node --- and nothing works so far: not as a REPL, neither as an interpreter. Here's a dead-end branch:
 
 - [`dead-ends/2020-08-30-ts-node-es-modules-errors`](https://github.com/easoncxz/twitanalysis/tree/dead-ends/2020-08-30-ts-node-es-modules-errors)
+
+As such, just in order to allow `ts-node` to work as REPL and interpreter so that I can continue my development, I might have to switch my TypeScript compilation output to CommonJS modules, and work everything else out from there.
+
+Luckily, Rollup seems pretty smart and easy to use, and seems to be able to handle whatever I'm throwing at it --- it even appears to be able to back-transpile CommonJS modules into ES modules (why would you ever need that???), so there are no visible downstream consequences of switching to CommonJS/ES5 as the interchange format.
