@@ -4,7 +4,12 @@ Hardly any code contributions today, but I carefully read through the nodejs doc
 - Piped into STDIN of `node`
 - Interpreted as a script via some `node my-script.js` command
 
-The documentation page is this one, for NodeJS v14:
+Yesterday I was randomly reading a bunch of material, not understanding how everything fits together:
+
+- unofficial blogposts counting the history of nodejs module system development: ([LogRocket](https://blog.logrocket.com/how-to-use-ecmascript-modules-with-node-js/))
+- ideas about asking TypeScript to output `.mjs` files: ([Github issue](https://github.com/microsoft/TypeScript/issues/18442))
+
+but today I read the NodeJS official documentation, for NodeJS v14:
 
 - [Modules: ECMAScript modules](https://nodejs.org/docs/latest-v14.x/api/esm.html)
 
