@@ -10,7 +10,7 @@ I don't think this library has any documentation at all. They only gave an examp
 
 In order to find the information I needed, I basically didn't think and just went straight-up ruthless: I cloned the repo, and opened up my usual development tooling on it, and basically browsed the code as if I wrote it. I made use of my usual tools, like vim, fzf, ag.
 
-In particular, I have no idea about the type-signature of the callback for receiving the HTTP response. Look at this:
+In particular, I have no idea about the type-signature of the callback for receiving the HTTP response. Look at this code sample [from their README](https://github.com/ciaranj/node-oauth):
 
 ```javascript
 oauth.get(
