@@ -91,3 +91,13 @@ exports.OAuth.prototype.post= function(url, oauth_token, oauth_token_secret, pos
 Looks like it's trying to abstract over whether requests are made via HTTP or HTTPS. So I specifically ctrl-f'ed around the documentation page for NodeJS's [http](https://nodejs.org/api/http.html) and [https](https://nodejs.org/api/https.html) modules. Nope --- no indication of an answer of why `http.IncomingMessage` was involved in API calls into the `https` module. I'm not super fluent with NodeJS, so I don't know what's going on. I might just be missing something, but beginners have dignity too, right?
 
 It really is just a waste of time for me to need to dig up very basic information about the library API for the `oauth` npm package like this. Here's to hoping for a world where the library API documentation, at least the TypeScript-inferred types, is automatically generated into HTML and hosted as a website somewhere. (ahem, [Hackage](http://hackage.haskell.org/package/base-4.14.0.0/docs/Data-List.html)…)
+
+# Next steps
+
+Basically this comment:
+
+- https://github.com/easoncxz/twitanalysis/issues/4#issuecomment-683727070
+
+I.e., to transplant the implementation from `node-oauth` over to `fetch`, using some other OAuth 1.0a request-signing library instead. I'm looking at [`oauth-1.0a`](https://github.com/ddo/oauth-1.0a) as before.
+
+- It is the recommended in-browser library [by the OAuth official website](https://oauth.net/1/).
