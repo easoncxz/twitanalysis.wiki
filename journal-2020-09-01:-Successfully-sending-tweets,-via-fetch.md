@@ -30,6 +30,12 @@ I need to make sure that the arguments I pass to the two APIs actually express t
   - library from the same author, layered on top of `oauth-1.0a`: [`oauth-request`](https://github.com/ddo/oauth-request)
 - the ancient `request` library: ([Github repo](https://github.com/request/request#requestoptions-callback), [npm](https://www.npmjs.com/package/request#examples))
 - MDN docs about `fetch`: ([introduction](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), [reference](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch))
+- A general guide to `application/json` versus `application/x-www-form-urlencoded`: ([someone's dev.to blogpost](https://dev.to/bcanseco/request-body-encoding-json-x-www-form-urlencoded-ad9))
+- A bunch of official pages about "percent-encoding", none of which is actually like relevant, but nonetheless good to have collected all in one list:
+  - Twitter's docs: https://developer.twitter.com/en/docs/authentication/oauth-1-0a/percent-encoding-parameters
+  - MDN docs (with table): https://developer.mozilla.org/en-US/docs/Glossary/percent-encoding
+  - MDN docs (`encodeURIComponent`): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent
+  - RFC 3986, on URIs: https://tools.ietf.org/html/rfc3986 (I be damned if I need to actually mull over this)
 
 # Checking how `oauth-1.0a` interprets its parameters
 
@@ -152,7 +158,7 @@ Basically, the big mistake I made previously was that I mistakenly thought the D
 
 Once I realised that `URLSearchParams` seems like the right format, the reference docs then made sense for me:
 
-- MDN on FormData and URLSearchParams being both accepted as part of `init.body` in `fetch(resource, init)`: ([API reference](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch))
+- MDN on `FormData` and `URLSearchParams` being both accepted as part of `init.body` in `fetch(resource, init)`: ([API reference](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch))
 
 Previously I have got lost in pages like
 
