@@ -6,9 +6,9 @@ Once I got the vendored module to compile, I pieced together something that can 
 
 I define an HTTP route layout like this:
 
-- `GET /butler`: renders a form or a greeting, conditional on whether we recognised the user from a session.
+- `GET /butler`: renders a form or a greeting, conditional upon whether we recognised the user from a session identified by a cookie from the HTTP request.
 - `POST /butler/register`: handles a submission, mutates session state, then redirects back to `GET /butler`.
-- `POST /butler/forget`: similar as `/register`, but erases instead of puts. Probably can be merged into one endpoint as `/register`.
+- `POST /butler/goodbye`: similar as `/register`, but erases instead of puts. Probably can be merged into one endpoint as `/register`.
 
 # Screenshots!
 
