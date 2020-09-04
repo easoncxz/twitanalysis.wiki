@@ -1,4 +1,6 @@
-Basically, as per issue comment ( https://github.com/easoncxz/twitanalysis/issues/5#issuecomment-687132271 ), I pieced together something that can remember who the user is. It provides the groundwork for handling authentication after OAuth authorisation succeeds.
+Basically, as per my issue comment [last time]( https://github.com/easoncxz/twitanalysis/issues/5#issuecomment-687132271 ), I decided to vendor (i.e. straight-up copy-paste --- with copyright notice of course) the one lone module from the [`scotty-session`](http://hackage.haskell.org/package/scotty-session-0.0.5/docs/Web-Scotty-Session.html) package.
+
+Once I got the vendored module to compile, I pieced together something that can remember who the user is. It provides the groundwork for handling authentication after OAuth authorisation succeeds.
 
 # Architecture
 
