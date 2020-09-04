@@ -47,3 +47,9 @@ It is of course not safe to use the cookie-based sessions as-is for a real deplo
 ### Thread-safety
 
 Because the session storage is based on the magnificent STM `TVar`, thread safety is guaranteed for-free. Woo-hoo, go Haskell! Multiple concurrent requests trying to step over each other will still each do their thing [atomically](https://www.stackage.org/haddock/lts-16.12/stm-2.5.0.0/Control-Monad-STM.html#v:atomically) (pun intended).
+
+# Next step
+
+Piece together OAuth and sessions, for an end-to-end authentication and authorisation solution.
+
+- Issue filed: https://github.com/easoncxz/twitanalysis/issues/6
