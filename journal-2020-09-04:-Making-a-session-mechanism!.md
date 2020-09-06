@@ -40,6 +40,8 @@ The cookie was never cleared. Even after "Please forget about me", it is merely 
 
 Because the session storage is just a `TVar (Map SomeSessionKey MySessionType)`, every time the server starts up, the "session storage" is effectively re-initialised.
 
+However, the session storage is currently never proactively cleared --- only on some kind of `/logout` action, would the server delete the data identified by a session cookie.
+
 ### Cookie security (or the lack thereof)
 
 The cookie isn't marked `Secure`. I haven't got any handy `https://localhost:6000` etc. TLS gateway set up yet, so I'll add that later, in my vendored `Web.Scotty.Session` module.
