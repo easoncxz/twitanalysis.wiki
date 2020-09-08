@@ -75,3 +75,7 @@ index 3e6a27c..4e12137 100644
    putStrLn $ "In particular, the headers are: " ++ show headers
 
 ```
+
+And voilà, my Twitter user, presented in pretty-printed JSON as a `<pre>` element:
+
+![image](https://user-images.githubusercontent.com/1837369/92490590-51f69080-f245-11ea-963a-427485a0c791.png)
