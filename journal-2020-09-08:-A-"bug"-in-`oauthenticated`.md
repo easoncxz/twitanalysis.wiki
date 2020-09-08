@@ -2,7 +2,9 @@ I was moving along, super slowly but super surely, to make an OAuth-signed reque
 
 - [GET account/verify_credentials](https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/manage-account-settings/api-reference/get-account-verify_credentials)
 
-However after a lot of failed attempts and lots of print debugging, I realised that the `oauthenticated` library was for some reason not outputting the access token in the `oauth_token` component of the `Authorization` header of my intended signed request. _Of course_ my request isn't going to work --- but how come?? Haskell libraries are almost _never_ broken like this, so I was almost immediately furious...
+However after a lot of failed attempts and lots of print debugging, I realised that the `oauthenticated` library was for some reason not outputting the access token in the `oauth_token` component of the `Authorization` header of my intended signed request. This component is supposed to hold the access token, as discussed in [Twitter's guiding documentation](https://developer.twitter.com/en/docs/authentication/oauth-1-0a/authorizing-a-request). It also makes sense from an OAuth conceptual point-of-view: you can't just omit a part of the signature base string and still hope the signature checks out.
+
+Since my request is missing that OAuth param, _of course_ it isn't going to work --- but how come?? Haskell libraries are almost _never_ broken like this, so I was almost immediately furious...
 
 ... until I found this [`oauthParams`](https://www.stackage.org/haddock/lts-16.12/oauthenticated-0.2.1.0/src/Network.OAuth.Signing.html#oauthParams) function in `oauthenticated` source code that has a comment that **exactly** addresses my question:
 
