@@ -227,3 +227,51 @@ Related reading:
 - Git submodules: https://git-scm.com/book/en/v2/Git-Tools-Submodules
 - direnv: https://github.com/zimbatm/direnv
 - `github/pages-gem`: https://github.com/github/pages-gem
+
+# Never give up
+
+Alas, the nice-looking `github/pages-gem` Gem does indeed do nice-looking things. I declared it as the only Gem I depended on, deleted my `.gems/` project-local Gem store and my `Gemfile.lock` and started again with this trivial Gemfile:
+
+```ruby
+source "https://rubygems.org"
+
+gem 'github-pages', group: :jekyll_plugins
+```
+
+```
+$ rm -rfv .gems
+...
+
+$ ./activate.sh
+
+(.gems) $ gem install bundler  # it turns out I wiped out my project-local bundler too
+...
+
+(.gems) $ bundle install
+...
+... takes a long time, as `github/pages-gem` has lots of dependencies
+
+(.gems) $ bundle exec jekyll serve
+...
+... (doesn't look right; it didn't find my `docs/_config.yml`; looks like no magic here)
+^C
+
+(.gems) $ bundle exec jekyll serve --source docs/
+[0] % bundle exec jekyll s -s docs
+Configuration file: docs/_config.yml
+            Source: docs
+       Destination: /Users/eason/pg/twitanalysis/_site
+ Incremental build: disabled. Enable with --incremental
+      Generating...
+   GitHub Metadata: No GitHub API authentication could be found. Some fields may be missing or have incorrect data.
+                    done in 4.123 seconds.
+ Auto-regeneration: enabled for 'docs'
+    Server address: http://127.0.0.1:4000
+  Server running... press ctrl-c to stop.
+```
+
+Ah, voilà:
+
+![image](https://user-images.githubusercontent.com/1837369/92991447-f0ca0800-f537-11ea-9edf-cc3c2c4c4dcf.png)
+
+It's just so nice when things work. My god.
