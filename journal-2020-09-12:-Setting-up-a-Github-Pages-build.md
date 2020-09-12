@@ -92,3 +92,55 @@ These pages guided me about "gem path":
 
 - [[StackOverflow] How to delete a Gem path?](https://stackoverflow.com/questions/2975206/how-to-delete-a-gem-path)
 - [[ruby-forum] Gem Path remove](https://www.ruby-forum.com/t/gem-path-remove/184489)
+
+# RubyGems in Python virtualenv ???
+
+I found these pages:
+
+- [(blogpost) Ruby virtualenvs](https://blog.jez.io/ruby-virtualenvs/)
+- [(gist) uninstalling all Gems across all rbenv Rubies](https://gist.github.com/IanVaughan/2902499)
+
+It gave me the inspiration, but Python virtualenv is really overkill when all I wanted was a few environment variables to be set.
+
+I look to the idea of `.env` files for inspiration next.
+
+- [Parse a Docker-flavoured `.env` file using Bash](https://gist.github.com/judy2k/7656bfe3b322d669ef75364a46327836)
+
+To make things nicer, also this one:
+
+- [PS1, PS2, PS3, PS4 in Bash](https://www.thegeekstuff.com/2008/09/bash-shell-take-control-of-ps1-ps2-ps3-ps4-and-prompt_command/)
+- Also about PS0 on the Bash official manual: [§6.3.3 Interactive Shell Behavior](https://www.gnu.org/software/bash/manual/html_node/Interactive-Shell-Behavior.html)
+
+Coincidentally, I also found this old 2012 article about how Python virtualenv's `bin/activate` script is "doing it wrong":
+
+- https://datagrok.org/python/activate/
+
+Which gave the better idea: just use an `activate` script like this:
+
+```bash
+#!/usr/bin/env bash
+
+# https://blog.jez.io/ruby-virtualenvs/
+export GEM_HOME=.gems
+export GEM_PATH=
+
+# For a .env file oneline-interpreter in Bash:
+# https://gist.github.com/judy2k/7656bfe3b322d669ef75364a46327836
+
+# For a better `activate` scripts: (from 2012)
+# https://datagrok.org/python/activate/
+export VIRTUAL_GEM_ENV=activated
+exec "${@:-$SHELL}"
+```
+
+Enter this virtual environment by executing the script, which launches a subshell:
+
+```
+$ ./activate.sh
+
+(.gems) $
+```
+
+(I configured my shell to look for the `VIRTUAL_GEM_ENV` variable and display `(.gems) ` as part of the prompt if it is `activated`.)
+
+`^D` to exit from this subshell.
