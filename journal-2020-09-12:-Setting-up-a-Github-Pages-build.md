@@ -145,4 +145,25 @@ $ ./activate.sh
 
 (I configured my shell to look for the `VIRTUAL_GEM_ENV` variable and display `(.gems) ` as part of the prompt if it is `activated`.)
 
-`^D` to exit from this subshell.
+`^D` to exit from this subshell. Here's how it looks altogether:
+
+```
+$ gem list jekyll
+
+*** LOCAL GEMS ***
+
+
+$ ./activate.sh
+
+(.gems) $ gem list jekyll
+
+*** LOCAL GEMS ***
+
+jekyll (4.1.1)
+jekyll-sass-converter (2.1.0)
+jekyll-watch (2.2.1)
+
+(.gems) $    # type ^D
+
+$
+```
