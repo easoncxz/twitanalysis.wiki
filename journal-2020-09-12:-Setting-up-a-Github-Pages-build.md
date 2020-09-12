@@ -167,3 +167,57 @@ jekyll-watch (2.2.1)
 
 $
 ```
+
+# Trying to run the Jekyll build locally
+
+```
+$ ./activate.sh
+
+(.gems) $ bundle install
+Using public_suffix 4.0.6
+Using addressable 2.7.0
+...
+...
+Using kramdown-parser-gfm 1.1.0
+Bundle complete! 3 Gemfile dependencies, 29 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+
+(.gems) $ bundle exec jekyll serve --source docs/
+Configuration file: docs/_config.yml
+            Source: docs
+       Destination: /Users/eason/pg/twitanalysis/_site
+ Incremental build: disabled. Enable with --incremental
+      Generating...
+                    done in 0.104 seconds.
+ Auto-regeneration: enabled for 'docs'
+    Server address: http://127.0.0.1:4000
+  Server running... press ctrl-c to stop.
+```
+
+Nope, it doesn't work.
+
+![image](https://user-images.githubusercontent.com/1837369/92990953-60d68f00-f534-11ea-8b97-4dd56115a182.png)
+
+Not to mention that I was on the wrong version of Jekyll from what Github Pages uses (versions listed [here](https://pages.github.com/versions/)), there are also a few extra Gems I needed but didn't have:
+
+```
+# Gemfile
+
+source "https://rubygems.org"
+
+gem "jekyll", "~> 3.9"
+
+gem "jekyll-theme-slate", "~> 0.1.1"
+
+gem "kramdown-parser-gfm", "~> 1.1"
+```
+
+Also for some reason, if I didn't add in an explicit (empty) Yaml front-matter for my `docs/index.md`, my page just doesn't even get rendered through markdown-html conversion:
+
+![image](https://user-images.githubusercontent.com/1837369/92991038-da6e7d00-f534-11ea-88f6-13b9dd5d27a5.png)
+
+Nothing changes even if I write another `_config.yml` at the repo root, so that I wouldn't need to involved the `--source|-s` command-line option. Nope, everything still the same. The [Github Actions job for building my Github Pages site for my repo](https://github.com/easoncxz/twitanalysis/runs/1105267316) also do not list any details about the execution environment of the Jekyll process, e.g. configuration environment-variables, command-line args if any.
+
+# I give up
+
+It was a nice exercise in how to set up a project-local Gem environment, but this is too much. Stuff needs to work with default commands, otherwise it's impossible for me to reverse-engineer Github's configuration for running this build.
