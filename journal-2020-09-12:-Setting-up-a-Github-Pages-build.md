@@ -111,6 +111,8 @@ To make things nicer, also this one:
 - [PS1, PS2, PS3, PS4 in Bash](https://www.thegeekstuff.com/2008/09/bash-shell-take-control-of-ps1-ps2-ps3-ps4-and-prompt_command/)
 - Also about PS0 on the Bash official manual: [§6.3.3 Interactive Shell Behavior](https://www.gnu.org/software/bash/manual/html_node/Interactive-Shell-Behavior.html)
 
+# Just an `activate.sh` script
+
 Coincidentally, I also found this old 2012 article about how Python virtualenv's `bin/activate` script is "doing it wrong":
 
 - https://datagrok.org/python/activate/
