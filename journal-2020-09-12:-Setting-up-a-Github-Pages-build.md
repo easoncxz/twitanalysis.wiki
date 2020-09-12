@@ -221,3 +221,9 @@ Nothing changes even if I write another `_config.yml` at the repo root, so that 
 # I give up
 
 It was a nice exercise in how to set up a project-local Gem environment, but this is too much. Stuff needs to work with default commands, otherwise it's impossible for me to reverse-engineer Github's configuration for running this build.
+
+Related reading:
+
+- Git submodules: https://git-scm.com/book/en/v2/Git-Tools-Submodules
+- direnv: https://github.com/zimbatm/direnv
+- `github/pages-gem`: https://github.com/github/pages-gem
