@@ -275,3 +275,38 @@ Ah, voilà:
 ![image](https://user-images.githubusercontent.com/1837369/92991447-f0ca0800-f537-11ea-9edf-cc3c2c4c4dcf.png)
 
 It's just so nice when things work. My god.
+
+I'll think about whether I want to port my journaling from the wiki into Github Pages like so. There is so much potential issues, but at least for now, I have things working locally in a very-controlled way.
+
+# Takeaways
+
+### `gem` is user-global by default, and project-local by... just never
+
+There's just nothing like Python's virtualenv for Ruby, it seems. Somebody please let me know how this can be done; otherwise Ruby is kind of bullshit. Forget about being able to build your old RubyGems projects.
+
+Using the `GEM_HOME` and `GEM_PATH` environment variables, you can make a very crude "virtual-gem-env" kind of thing.
+
+### `bundle exec` is like `npx` or `yarn run`
+
+They both run the executables of project-local packages, and is hence safe from global state.
+
+However, `bundle exec` is not smart enough like `npx` or `yarn` to know to recursively look "outwards" for the `Gemfile`. Something like this won't work:
+
+```
+$ bundle install
+
+$ cd some-subdir/
+
+$ bundle exec jekyll
+.. ERROR! No Jekyll.
+```
+
+### `bundle add` is like `npm install --save` or `yarn add`
+
+This installs project-local dependencies and saves a declaration entry into the dependencies file (`Gemfile` for Ruby, `package.json` for JavaScript).
+
+### `bundle install` is like `stack build` or `npm install` or `yarn install` or `pip install -r requirements.txt`
+
+This reads the dependency declaration and installs whichever dependent packages that are declared but not installed.
+
+Coincidentally, `bundle` is like `yarn`: both implies the `install` subcommand.
