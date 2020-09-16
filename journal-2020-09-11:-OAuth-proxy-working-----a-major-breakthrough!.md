@@ -43,3 +43,9 @@ The contrast between the one working case and the other not-working case brews t
 - What if instead of trying to do a systematic replica of the HTTP request coming from the TwitAnalysis frontend and send that to the Twitter API, I just pick out a small number of known-relavant bits of the `Wai.Request` coming from my TwitAnalysis frontend, like the request method, path, Content-Type, and request body?
 
 Surely Twitter cannot know whether my `HC.Request` is hand-crafted or pieced together using bits from a `Wai.Request`? That is the main idea. (Spoiler: in the end, this idea worked, though not without weird unexplained quirks.)
+
+# `Content-Length` seems to matter a lot
+
+# Gotcha: `Scotty.request :: Wai.Request` has an empty body!
+
+# Gotcha: `fetch` sends weird `Content-Type` header
