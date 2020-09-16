@@ -24,7 +24,7 @@ In order to be clear which ones are which, I will be using only qualified-names 
 
 Here `HC` stands for "HTTP Client".
 
-# Main idea: ad-hoc DIY
+# Main idea: cherry-pick stuff from an incoming request
 
 The `doUpstreamRequest` function I copy-pasted from [`http-proxy` source code](https://hackage.haskell.org/package/http-proxy-0.1.1.0/docs/src/Network.HTTP.Proxy.html#doUpstreamRequest) somehow doesn't work out-of-the-box. I'm not sure why, but I keep getting error-conditions like:
 
