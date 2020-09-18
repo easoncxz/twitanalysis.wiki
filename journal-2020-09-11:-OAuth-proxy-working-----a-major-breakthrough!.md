@@ -58,6 +58,8 @@ There are several options:
 - **All except a select few**. But which "select few"? I don't know, maybe just filter out the above several, like Cookies? I tried a few things, and nothing seemed to work. I don't remember the exact errors.
 - **None except a select few**. This is the most "unfaithful" proxy, but has the highest likelihood of actually working, because my hand-crafted request, which worked, has very few HTTP headers, no fancy gzip, and is all-round just Pretty Basic.
 
+### Gotcha: Firefox `fetch` sends a weird Content-Type header
+
 I came across lots of problems ([apparently empty request body](https://github.com/easoncxz/twitanalysis/wiki/journal-2020-09-10:-Getting-very-very-stuck-with-the-passthru-OAuth-proxy-idea), or [truncated response](https://github.com/easoncxz/twitanalysis/issues/7#issuecomment-691134174)), until at last I narrowed down to realise that somewhere along the line, somebody is unhappy about Firefox's `fetch` sending this header:
 
 ```
@@ -70,11 +72,11 @@ Content-Type: application/json;charset=utf-8
 Content-Type: application/json
 ```
 
-Come on! This isn't even reasonable.
+Come on! This isn't even reasonable. Both of these should work just fine.
 
 But anyway, I managed to narrow it down to this only because at some point I was looking at a `curl` POST request **working** from the terminal, while (what I thought was) an equivalent `fetch` request was **NOT working** from the Firefox dev console. It was basically a game of Spot-the-difference.
 
-# Dimension 2: HTTP request body
+## Dimension 2: HTTP request body
 
 [`doUpstreamRequest`](https://hackage.haskell.org/package/http-proxy-0.1.1.0/docs/src/Network.HTTP.Proxy.html#doUpstreamRequest) from [`http-proxy`](https://hackage.haskell.org/package/http-proxy-0.1.1.0) has a fancy implementation: Conduit is used, and some streaming stuff is set up between the two request bodies, and the two response bodies.
 
@@ -85,10 +87,35 @@ I am not smart, and I don't know Conduit, so with the aim of simplifying the imp
 
 In the end, I had to write some chunk-buffering function to collect all chunks into one big in-memory lazy ByteString, and also had to do the debug-printing **before** component values (such as the list of HTTP headers, the lazy-ByteString request body, and the URL) to into forming a `HC.Request` value.
 
-## Gotcha: [`Scotty.request :: ActionM Wai.Request`](https://www.stackage.org/haddock/lts-16.12/scotty-0.11.6/Web-Scotty.html#v:request) has an empty body!
+### Gotcha: [`Scotty.request :: ActionM Wai.Request`](https://www.stackage.org/haddock/lts-16.12/scotty-0.11.6/Web-Scotty.html#v:request) has an empty body!
 
 It turns out this might be the reason why I'm getting those "Missing required parameter: status." errors --- it certainly doesn't help if my backend server can't read the HTTP request body that my frontend app sent!
 
 The solution was somehow using Scotty's [`body :: ActionM BSL.ByteString`](https://www.stackage.org/haddock/lts-16.12/scotty-0.11.6/Web-Scotty.html#v:body). It rather straightforwardly gave me the entire lazy ByteString, and I basically had no problems since.
 
 In the end, I didn't set any explicit `Content-Length` on requests made by either my browser frontend or my Haskell backend, but I did have to explicitly set `Content-Type` from my browser frontend, because of that weird `;charset=utf-8` issue.
+
+# Related links
+
+The above was all I could piece together after-the-fact. The following are some links opened in my browser while working on this:
+
+- MDN: [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) -- a guide
+  - MDN: [Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#Headers) -- another guide
+  - MDN: [Body.json()](https://developer.mozilla.org/en-US/docs/Web/API/Body/json) -- note: **it returns a Promise**! This tripped me up a long time and I was wondering why I'm getting empty responses but with HTTP 200 OK in my browser.
+  - MDN: [fetch()](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch) -- the reference
+- Some Haskell library references:
+  - [`Network.OAuth`](https://www.stackage.org/haddock/lts-16.12/oauthenticated-0.2.1.0/Network-OAuth.html) -- from the [`oauthenticated`](https://www.stackage.org/lts-16.12/package/oauthenticated-0.2.1.0) library for performing OAuth authorisation flow and request signing.
+  - [`Network.Wai`](https://www.stackage.org/haddock/lts-16.12/wai-3.2.2.1/Network-Wai.html) -- Wai modules
+  - [`Network.HTTP.Client`](https://www.stackage.org/haddock/nightly-2020-09-16/http-client-0.6.4.1/Network-HTTP-Client.html) --- HC modules
+  - [`Web.Scotty`](https://www.stackage.org/haddock/lts-16.12/scotty-0.11.6/Web-Scotty.html) -- Usual Scotty stuff
+  - The [`doUpstreamRequest`](https://hackage.haskell.org/package/http-proxy-0.1.1.0/docs/src/Network.HTTP.Proxy.html#doUpstreamRequest) function, as a reference point for my implementation.
+    - The [`http-proxy`](https://hackage.haskell.org/package/http-proxy-0.1.1.0) package where this function came from.
+- Some reading about cookie security:
+  - OWASP [cheatsheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) on CSRF
+  - [CSRF](https://guides.rubyonrails.org/security.html#cross-site-request-forgery-csrf) in the Rails guide on security
+- Some randome internet article as a sanity-check on how to use `curl`: https://linuxize.com/post/curl-post-request/
+- Twitter REST API reference:
+  - One POST endpoint: [POST statuses/update](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/post-and-engage/api-reference/post-statuses-update)
+  - One GET endpoint: [GET account/verify_credentials](https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/manage-account-settings/api-reference/get-account-verify_credentials) --- pay attention to where in the sitemap this one is; for such a special endpoint, it is buried very, very deep in a benign-looking section.
+
+And head over to https://twitter.com/ to relax for a while, and read about the 2020 doom of the day :)
