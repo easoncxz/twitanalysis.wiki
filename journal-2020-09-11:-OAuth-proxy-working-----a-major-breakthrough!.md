@@ -29,10 +29,10 @@ Here `HC` stands for "HTTP Client".
 The `doUpstreamRequest` function I copy-pasted from [`http-proxy` source code](https://hackage.haskell.org/package/http-proxy-0.1.1.0/docs/src/Network.HTTP.Proxy.html#doUpstreamRequest) somehow doesn't work out-of-the-box. I'm not sure why, but I keep getting error-conditions like:
 
 - a truncated HTTP request body arriving at my TwitAnalysis frontend,
-- an possibly-empty HTTP request body in the request made to Twitter APIs (as per [yesterday's journal](https://github.com/easoncxz/twitanalysis/wiki/journal-2020-09-10:-Getting-very-very-stuck-with-the-passthru-OAuth-proxy-idea)), or
-- just outright "Authorization error" from Twitter's API responses, an indication that perhaps the request body that formed part of the OAuth request-signing signature base string isn't the same request body that is actually sent over the wire.
+- an seemingly-empty HTTP request body in the request made to Twitter APIs (as per [yesterday's journal](https://github.com/easoncxz/twitanalysis/wiki/journal-2020-09-10:-Getting-very-very-stuck-with-the-passthru-OAuth-proxy-idea)), where Twitter returns an error message saying some mandatory param which I was trying to pass was not present, or
+- "Authorization error" from Twitter's API responses, an indication that perhaps the request body that formed part of the OAuth request-signing signature base string isn't the same request body that is actually sent over the wire.
 
-There basically seems to be issues with how the HTTP request/response bodies are threaded around.
+Basically, there seems to be some problem with how the HTTP request/response bodies are threaded around.
 
 On the other hand, my single-purpose hand-crafted `HC.Request` for sending a tweet via the [POST statuses/update](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/post-and-engage/api-reference/post-statuses-update) Twitter API endpoint seems to be working fine, and I've sent quite a few tweets that way already:
 
@@ -44,8 +44,51 @@ The contrast between the one working case and the other not-working case brews t
 
 Surely Twitter cannot know whether my `HC.Request` is hand-crafted or pieced together using bits from a `Wai.Request`? That is the main idea. (Spoiler: in the end, this idea worked, though not without weird unexplained quirks.)
 
-# `Content-Length` seems to matter a lot
+# Enumerating solutions
 
-# Gotcha: `Scotty.request :: Wai.Request` has an empty body!
+I don't know enough about the nitty-gritty of HTTP as a protocol, so I'll have to basically search the solution space between my requests that worked, and my requests that didn't work.
 
-# Gotcha: `fetch` sends weird `Content-Type` header
+## Dimension 1: HTTP headers
+
+The main parameter that I'm tweaking is "which HTTP headers to forward through?"
+
+There are several options:
+
+- **Just all of them**. This seems to have caused some issues, the least of which is the `Host` header which matched my server's host rather than Twitter API's host. Cookies, Content-Length, and gzip are some other rather obvious problems.
+- **All except a select few**. But which "select few"? I don't know, maybe just filter out the above several, like Cookies? I tried a few things, and nothing seemed to work. I don't remember the exact errors.
+- **None except a select few**. This is the most "unfaithful" proxy, but has the highest likelihood of actually working, because my hand-crafted request, which worked, has very few HTTP headers, no fancy gzip, and is all-round just Pretty Basic.
+
+I came across lots of problems ([apparently empty request body](https://github.com/easoncxz/twitanalysis/wiki/journal-2020-09-10:-Getting-very-very-stuck-with-the-passthru-OAuth-proxy-idea), or [truncated response](https://github.com/easoncxz/twitanalysis/issues/7#issuecomment-691134174)), until at last I narrowed down to realise that somewhere along the line, somebody is unhappy about Firefox's `fetch` sending this header:
+
+```
+Content-Type: application/json;charset=utf-8
+```
+
+... instead of this one:
+
+```
+Content-Type: application/json
+```
+
+Come on! This isn't even reasonable.
+
+But anyway, I managed to narrow it down to this only because at some point I was looking at a `curl` POST request **working** from the terminal, while (what I thought was) an equivalent `fetch` request was **NOT working** from the Firefox dev console. It was basically a game of Spot-the-difference.
+
+# Dimension 2: HTTP request body
+
+[`doUpstreamRequest`](https://hackage.haskell.org/package/http-proxy-0.1.1.0/docs/src/Network.HTTP.Proxy.html#doUpstreamRequest) from [`http-proxy`](https://hackage.haskell.org/package/http-proxy-0.1.1.0) has a fancy implementation: Conduit is used, and some streaming stuff is set up between the two request bodies, and the two response bodies.
+
+I am not smart, and I don't know Conduit, so with the aim of simplifying the implementation and "just getting it to work", I decided to consider passing around entirely in-memory lazy ByteStrings as acceptable. --- however this still didn't make things simple enough for me, because both `Wai` and `HC` force me to handle some chunked request bodies:
+
+- Wai exposes only this for reading the request body: [`getRequestBodyChunk :: Request -> IO ByteString`](https://www.stackage.org/haddock/lts-16.12/wai-3.2.2.1/Network-Wai.html#v:getRequestBodyChunk)
+- `HC.Request` has a **sum type** [`data RequestBody`](https://www.stackage.org/haddock/nightly-2020-09-16/http-client-0.6.4.1/Network-HTTP-Client.html#t:RequestBody), which makes it easy to assign to an `HC.Request { HC.requestBody = ... }`, but just about impossible to inspect the body of the `HC.Request` before asking the `HC` library to send the request off. Debugging became very difficult.
+
+In the end, I had to write some chunk-buffering function to collect all chunks into one big in-memory lazy ByteString, and also had to do the debug-printing **before** component values (such as the list of HTTP headers, the lazy-ByteString request body, and the URL) to into forming a `HC.Request` value.
+
+## Gotcha: [`Scotty.request :: ActionM Wai.Request`](https://www.stackage.org/haddock/lts-16.12/scotty-0.11.6/Web-Scotty.html#v:request) has an empty body!
+
+It turns out this might be the reason why I'm getting those "Missing required parameter: status." errors --- it certainly doesn't help if my backend server can't read the HTTP request body that my frontend app sent!
+
+The solution was somehow using Scotty's [`body :: ActionM BSL.ByteString`](https://www.stackage.org/haddock/lts-16.12/scotty-0.11.6/Web-Scotty.html#v:body). It rather straightforwardly gave me the entire lazy ByteString, and I basically had no problems since.
+
+In the end, I didn't set any explicit `Content-Length` on requests made by either my browser frontend or my Haskell backend, but I did have to explicitly set `Content-Type` from my browser frontend, because of that weird `;charset=utf-8` issue.
