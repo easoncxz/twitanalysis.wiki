@@ -1,6 +1,8 @@
 I bit the bullet; things are working, albeit with many many footnotes everywhere. See the site [live](https://easoncxz.github.io/twitanalysis/):
 
+[
 ![image](https://user-images.githubusercontent.com/1837369/93667669-cd74ff00-fadb-11ea-9773-752818711927.png)
+](https://easoncxz.github.io/twitanalysis/)
 
 # Development commands
 
