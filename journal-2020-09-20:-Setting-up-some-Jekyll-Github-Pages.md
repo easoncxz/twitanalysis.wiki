@@ -32,4 +32,4 @@ However!! Note that Github is still running Jekyll 3.6:
 
 ## Config-changes are not watched!
 
-Even running with 
+Even running with watch-mode `jekyll serve`, changes to the config file, namely `docs/_config.yml`, are not reloaded unless the `jekyll serve` process is killed and restarted.
