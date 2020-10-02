@@ -42,3 +42,18 @@ drwxr-xr-x   7 eason  staff   224B  8 Sep 23:51 ignore
 lrwxr-xr-x   1 eason  staff    50B  3 Oct 01:28 twitanalysis-backend.bdist.tar.gz -> twitanalysis-backend-0.1.0.0-583622bf.bdist.tar.gz
 drwxr-xr-x  21 eason  staff   672B 19 Sep 23:04 wiki-repo
 ```
+
+And we can witness that the bdist tarball does actually contain executable stuff:
+
+```
+(.gems) eason@eason-air ‹ master › (2020-10-03 01:31:07 NZDT) ~/pg/twitanalysis
+[0] % mkdir -p tmp-backend
+
+(.gems) eason@eason-air ‹ master › (2020-10-03 01:31:19 NZDT) ~/pg/twitanalysis
+[0] % tar -C tmp-backend -xzf twitanalysis-backend.bdist.tar.gz
+
+(.gems) eason@eason-air ‹ master ● › (2020-10-03 01:32:02 NZDT) ~/pg/twitanalysis
+[0] % ./tmp-backend/bin/twitanalysis-exe
+Using client credentials: Cred "*************************" "**************************************************"
+Setting phasers to stun... (port 5000) (ctrl-c to quit)
+```
