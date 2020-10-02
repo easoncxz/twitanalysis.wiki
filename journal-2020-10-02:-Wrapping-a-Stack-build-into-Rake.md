@@ -57,3 +57,18 @@ And we can witness that the bdist tarball does actually contain executable stuff
 Using client credentials: Cred "*************************" "**************************************************"
 Setting phasers to stun... (port 5000) (ctrl-c to quit)
 ```
+
+# Including the frontend bundles
+
+As it stands, the packaged Haskell binary executable cannot actually find the static files to serve, and as such, `/index.html` is a 404.
+
+I tried to ask Cabal nicely to include some files in a way that the executable can find, but things got really messy and still wasn't working. Either no files got included, or the static files (as Cabal `data-files`) got nested somewhere really deep that isn't where my executable is expecting to find them.
+
+So I just manually copied the `static/` directory into where the bdist tarball will be packed.
+
+Related reading:
+
+- Reference for `data-files:` in a Cabal file: <https://cabal.readthedocs.io/en/3.4/cabal-package.html#pkg-field-data-files>
+- Discussion about `data-files`: <https://github.com/haskell/cabal/issues/6096>
+- More discussion about `data-files`: <https://github.com/haskell/cabal/issues/1542>
+- hpack reference: <https://github.com/sol/hpack>
