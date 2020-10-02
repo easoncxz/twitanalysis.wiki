@@ -1,6 +1,6 @@
 After much silence, I'm doing some small tasks on this project again.
 
-Today is just a tiny piece: write some quick-and-dirty Ruby scripts, filled with embedded shell commands, so that the steps in the README (`bundle exec rake`) produces a tarball containing an executable build of the backend server. See this commit: 583622b .
+Today is just a tiny piece: write some quick-and-dirty Ruby scripts, filled with embedded shell commands, so that the steps in the README (`bundle exec rake`) produces a tarball containing an executable build of the backend server. See this commit: [583622b](https://github.com/easoncxz/twitanalysis/commit/583622b).
 
 This is for preparing for deploys.
 
