@@ -160,3 +160,7 @@ import { createStore } from 'redux';
 ```
 
 ![image](https://user-images.githubusercontent.com/1837369/95647232-4c34e900-0b2a-11eb-8060-b008d1d238a6.png)
+
+You can see the browser firing off a lot of requests to jspm, after loading up my application bundle:
+
+![image](https://user-images.githubusercontent.com/1837369/95647242-68388a80-0b2a-11eb-8750-3bdbf17abb2b.png)
