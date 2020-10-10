@@ -119,3 +119,9 @@ Related:
 
 - `exports` not defined: https://github.com/rollup/rollup-plugin-commonjs/issues/399
 - Input somehow contained `Object.defineProperty(exports, "__esModule", { value: true })`? https://github.com/rollup/rollup/issues/2332
+
+# Solution
+
+I think the big idea that I may have missed, was that since I should **write configurations that express exactly what I mean**.
+
+I never intended to use Babel for more than transforming the JSX syntax, so I should use only `@babel/preset-react`, instead of also `@babel/preset-env`. That way, the Babel-output is a lot cleaner (i.e. doesn't have a bunch of stuff like `_interopRequireDefault`, `_interopRequireWildcard`, `_inherits`, `_objectSpread`), and preserves its apparent module-system type (CommonJS or ESModule).
