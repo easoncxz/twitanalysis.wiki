@@ -125,3 +125,38 @@ Related:
 I think the big idea that I may have missed, was that since I should **write configurations that express exactly what I mean**.
 
 I never intended to use Babel for more than transforming the JSX syntax, so I should use only `@babel/preset-react`, instead of also `@babel/preset-env`. That way, the Babel-output is a lot cleaner (i.e. doesn't have a bunch of stuff like `_interopRequireDefault`, `_interopRequireWildcard`, `_inherits`, `_objectSpread`), and preserves its apparent module-system type (CommonJS or ESModule).
+
+# Bonus
+
+Looks like I got jspm importmap-shim working, and so now I have this half-bundle where I bundle only my application code, but use external libraries through jspm CDN:
+
+```html
+    <script type="module" src="https://jspm.dev/es-module-shims"></script>
+    <script type="importmap-shim">
+      {
+        "imports": {
+          "react": "https://jspm.dev/react@16",
+          "react-dom": "https://jspm.dev/react-dom@16",
+          "redux": "https://jspm.dev/redux@4",
+          "redux-thunk": "https://jspm.dev/redux-thunk@2"
+        }
+      }
+    </script>
+```
+
+```html
+    <div id="root"></div>
+
+    <script type="module-shim" src="./react-playground.js"></script>
+  </body>
+```
+
+```javascript
+// static/react-playground.js
+
+import RRR from 'react';
+import ReactDOM from 'react-dom';
+import { createStore } from 'redux';
+```
+
+![image](https://user-images.githubusercontent.com/1837369/95647232-4c34e900-0b2a-11eb-8060-b008d1d238a6.png)
