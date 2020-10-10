@@ -41,16 +41,6 @@ I debugged this by:
 
 Once I had confidence that my hand-rolled React-Redux binding is doing at least _something_, it took me less than a minute to figure out the rest.
 
-# Technical details
-
-API used:
-
-- [`POST statuses/update.json`](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/post-and-engage/api-reference/post-statuses-update)
-
-Potential improvement:
-
-- Use someone's already-written Twitter API type definitions: [`abraham/twitter-d`](https://github.com/abraham/twitter-d)
-
 # Gotcha: Twitter API URLs need `.json` suffix!
 
 Now we can see the authorising user being inspected:
@@ -62,3 +52,14 @@ After clicking "Tell me who I am":
 ![image](https://user-images.githubusercontent.com/1837369/95666234-28b68080-0bb4-11eb-9116-ffbd994500f1.png)
 
 I was wondering why I was getting `HTTP 404` --- it's because it genuinely is a 404!
+
+# Technical details
+
+API used:
+
+- [`GET account/verify_credentials.json`](https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/manage-account-settings/api-reference/get-account-verify_credentials)
+- [`POST statuses/update.json`](https://developer.twitter.com/en/docs/twitter-api/v1/tweets/post-and-engage/api-reference/post-statuses-update)
+
+Potential improvement:
+
+- Use someone's already-written Twitter API type definitions: [`abraham/twitter-d`](https://github.com/abraham/twitter-d)
