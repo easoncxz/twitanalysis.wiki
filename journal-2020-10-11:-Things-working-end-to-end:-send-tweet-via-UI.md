@@ -8,6 +8,8 @@ The tweet was indeed actually sent:
 
 ![image](https://user-images.githubusercontent.com/1837369/95666077-ed678200-0bb2-11eb-80b8-c722551e0f36.png)
 
+- <https://twitter.com/easoncxz/status/1315052931427696641>
+
 # Gotcha: you gotta pass the current state!
 
 I made the mistake of passing the initial-state to the component, constantly, instead of passing the current-state dynamically. This diff fixes the issue:
