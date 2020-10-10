@@ -58,3 +58,5 @@ Now we can see the authorising user being inspected:
 After clicking "Tell me who I am":
 
 ![image](https://user-images.githubusercontent.com/1837369/95666234-28b68080-0bb4-11eb-9116-ffbd994500f1.png)
+
+I was wondering why I was getting `HTTP 404` --- it's because it genuinely is a 404!
