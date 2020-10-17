@@ -1,0 +1,43 @@
+# Routing using `history`
+
+- Official v4 (slightly old) docs: (very helpful) <https://github.com/ReactTraining/history/blob/v4/docs/GettingStarted.md>
+
+
+
+# SSL
+
+Lots of things to do.
+
+## Generate certs and keys
+
+- Nice new blog article: <https://www.freecodecamp.org/news/how-to-get-https-working-on-your-local-development-environment-in-5-minutes-7af615770eec/>
+- Older, not all-the-way there, but good, simple example: <https://medium.com/@jonsamp/how-to-set-up-https-on-localhost-for-macos-b597bcf935ee>
+
+The main complication is how Google Chrome requires "SAN" Subject Alternative Name, since Jan 2017.
+
+## Nginx: terminate SSL, reverse-proxy to existing Haskell app
+
+- SSL: <https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/>
+
+Mac Homebrew Nginx paths:
+
+- `/usr/local/etc/nginx/nginx.conf`: configuration
+- `/usr/local/opt/nginx/`: `logs/access.log` lives here
+
+## List some self-signed certificate as trusted
+
+For Google Chrome, whichi follows Mac OS X trust keychain, see:
+
+![image](https://user-images.githubusercontent.com/1837369/96329131-8a8c5400-10a6-11eb-9ab5-623d1670ab7d.png)
+
+The "login" keychain (`/Users/eason/Library/Keychains/login.keychain`) seems to suffice, and I didn't need to touch the "System" keychain (`/Library/Keychains/System.keychain`).
+
+For Firefox, see: <https://support.mozilla.org/bm/questions/995117>
+
+![image](https://user-images.githubusercontent.com/1837369/96329144-a09a1480-10a6-11eb-9556-1316c48d6ab7.png)
+
+## Secure the cookies
+
+- <https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies>
+
+Basically we want to use `Secure` and `SameSite=Strict`.
