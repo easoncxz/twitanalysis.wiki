@@ -21,6 +21,28 @@ The main complication is how Google Chrome requires "SAN" Subject Alternative Na
 
 - SSL: <https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/>
 
+Approximate nginx config:
+
+```
+http {
+    server {
+        listen       5050 ssl;
+        server_name localhost;
+
+        ssl_certificate      localhost.crt;
+        ssl_certificate_key  localhost.key;
+        ssl_session_cache    shared:SSL:1m;
+        ssl_session_timeout  5m;
+        ssl_ciphers  HIGH:!aNULL:!MD5;
+        ssl_prefer_server_ciphers  on;
+
+        location / {
+          proxy_pass       http://localhost:5000;
+        }
+    }
+}
+```
+
 Mac Homebrew Nginx paths:
 
 - `/usr/local/etc/nginx/nginx.conf`: configuration
