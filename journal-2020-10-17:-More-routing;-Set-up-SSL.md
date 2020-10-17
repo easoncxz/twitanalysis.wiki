@@ -15,7 +15,9 @@ Lots of things to do.
 
 The main complication is how Google Chrome requires "SAN" Subject Alternative Name, since Jan 2017.
 
-## Nginx: terminate SSL, reverse-proxy to existing Haskell app
+## Nginx
+
+### Terminate SSL, reverse-proxy to existing Haskell app
 
 - SSL: <https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/>
 
@@ -23,6 +25,10 @@ Mac Homebrew Nginx paths:
 
 - `/usr/local/etc/nginx/nginx.conf`: configuration
 - `/usr/local/opt/nginx/`: `logs/access.log` lives here
+
+### Ensure request headers are passed through
+
+- <https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/#headers>
 
 ## List some self-signed certificate as trusted
 
@@ -55,3 +61,31 @@ The Haskell backend-app needs to know to redirect from the `/oauth-callback` end
 Twitter also needs to know about our intended `/oauth-callback` now served with SSL on a different port:
 
 - <https://developer.twitter.com/en/apps>
+
+# Updates to the dev workflow
+
+Need to also run Nginx with system-aware SSL-termination, and forward SSL port 5050 to HTTP port 5000.
+
+On Mac Homebrew, issuing an immediately-existing command:
+
+```
+$ nginx
+```
+
+would suffice. Check status:
+
+```
+$ pgrep nginx
+```
+
+Stop nginx:
+
+```
+$ nginx -s stop
+```
+
+Other help:
+
+```
+$ nginx -h
+```
