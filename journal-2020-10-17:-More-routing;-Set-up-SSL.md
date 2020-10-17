@@ -129,3 +129,7 @@ Which makes the script un-load-able:
 ![image](https://user-images.githubusercontent.com/1837369/96329475-b1985500-10a9-11eb-84ff-eed864a18857.png)
 
 Need to investigate.
+
+Maybe related: byte-range caching?
+
+- <https://docs.nginx.com/nginx/admin-guide/content-cache/content-caching/#byte-range-caching>
