@@ -89,3 +89,13 @@ Other help:
 ```
 $ nginx -h
 ```
+
+# Overall working
+
+Looks like Nginx by default forwards cookies just fine. As such, I was able to issues several commands in the console using my hand-rolled debugging toolkit:
+
+![image](https://user-images.githubusercontent.com/1837369/96329409-fa9bd980-10a8-11eb-9cb3-89796f13c632.png)
+
+
+
+![image](https://user-images.githubusercontent.com/1837369/96329409-fa9bd980-10a8-11eb-9cb3-89796f13c632.png)
