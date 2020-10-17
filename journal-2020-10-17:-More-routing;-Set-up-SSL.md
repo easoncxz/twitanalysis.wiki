@@ -133,3 +133,7 @@ Need to investigate.
 Maybe related: byte-range caching?
 
 - <https://docs.nginx.com/nginx/admin-guide/content-cache/content-caching/#byte-range-caching>
+
+Maybe we can sidestep this entire issue if we don't use Nginx for local development. Just any SSL reverse-proxy would do?
+
+- <https://github.com/yi-jiayu/secure>
