@@ -40,4 +40,18 @@ For Firefox, see: <https://support.mozilla.org/bm/questions/995117>
 
 - <https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies>
 
+Implementation is in the Haskell backend-app, in the patch-module:
+
+- `Web.Scotty.Session`
+
 Basically we want to use `Secure` and `SameSite=Strict`.
+
+## Update trusted OAuth callbacks
+
+The Haskell backend-app needs to know to redirect from the `/oauth-callback` endpoint to an SSL page.
+
+- Module: `TwitAnalysis.OAuth.AuthFlow` - new sslBaseUrl and sslPort needs to be listed.
+
+Twitter also needs to know about our intended `/oauth-callback` now served with SSL on a different port:
+
+- <https://developer.twitter.com/en/apps>
