@@ -96,6 +96,14 @@ Looks like Nginx by default forwards cookies just fine. As such, I was able to i
 
 ![image](https://user-images.githubusercontent.com/1837369/96329409-fa9bd980-10a8-11eb-9cb3-89796f13c632.png)
 
+# Bugs
 
+Looks like Firefox sometimes sends a `Range` header in the request to get the `main.js` Rollup bundle:
 
-![image](https://user-images.githubusercontent.com/1837369/96329409-fa9bd980-10a8-11eb-9cb3-89796f13c632.png)
+![image](https://user-images.githubusercontent.com/1837369/96329459-8ca3e200-10a9-11eb-8b52-45ab90b4585f.png)
+
+Which makes the script un-load-able:
+
+![image](https://user-images.githubusercontent.com/1837369/96329475-b1985500-10a9-11eb-84ff-eed864a18857.png)
+
+Need to investigate.
