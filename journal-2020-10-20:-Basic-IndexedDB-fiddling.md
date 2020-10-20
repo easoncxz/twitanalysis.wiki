@@ -109,3 +109,7 @@ var dbPromise = idb.open('test-db7', 2, function(upgradeDb) {
 ```
 
 As such, the `upgrade(db, oldVersion, newVersion, transaction)` function will be append-only in its source code (must not re-write existing migrations), and is essentially the list of database migrations.
+
+As to how such a switch-case correspond to IndexedDB database schema definitions expressed in `idb` TypeScript types, maybe see the `idb` npm README in this section:
+
+- <https://www.npmjs.com/package/idb#opting-out-of-types>
