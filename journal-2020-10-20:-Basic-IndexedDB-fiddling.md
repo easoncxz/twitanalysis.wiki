@@ -75,3 +75,7 @@ function withDb<T>(action: (db: IDBPDatabase) => Promise<T>): Promise<T>;
 ```
 
 without worrying about performance.
+
+Also highly relevant: a discussion about how to handle IndexedDB state, which is state, but seems like it needs to be external to the Redux store:
+
+- <https://stackoverflow.com/questions/33992812/how-to-integrate-redux-with-very-large-data-sets-and-indexeddb/34031497>
