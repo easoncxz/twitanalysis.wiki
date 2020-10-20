@@ -113,3 +113,17 @@ As such, the `upgrade(db, oldVersion, newVersion, transaction)` function will be
 As to how such a switch-case correspond to IndexedDB database schema definitions expressed in `idb` TypeScript types, maybe see the `idb` npm README in this section:
 
 - <https://www.npmjs.com/package/idb#opting-out-of-types>
+
+As more technical detail into how versions change and how to migrate the database, compare:
+
+- The [`openDB`](https://www.npmjs.com/package/idb#opendb) from `idb`, which has:
+  - `upgrade(db, oldVersion, newVersion, transaction)`: like `upgradeneeded` from `IDBOpenDBRequest`,
+  - `blocked`: like `blocked` from `IDBOpenDBRequest`,
+  - `blocking`: like `versionchange` from `IDBDatabase`, and
+  - `terminated`: like `close` from `IDBDatabase`.
+- The MDN page on [`IDBDatabase`](https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase), which has:
+  - `versionchange`
+  - `close`
+- The MDN page on [`IDBOpenDBRequest`](https://developer.mozilla.org/en-US/docs/Web/API/IDBOpenDBRequest), which has:
+  - `upgradeneeded`
+  - `blocked`
