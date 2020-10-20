@@ -59,3 +59,19 @@ export const things: Thing[] = [
   { id: 'other-thing', foo: 'nothing', bar: 3000 },
 ];
 ```
+
+# Planning some integration
+
+Since I'm using Redux, state has to be held in the Redux store. How should I handle the `db: IDBPDatabase` instance involved? While I _could_ easily keep a field like `currentDB?: IDBPDatabase` in my `Model` type, but that would make my Model not serialisable, and I lose good Redux properties, which means maybe I shouldn't just do it.
+
+StackOverflow has some discussion about this:
+
+- <https://stackoverflow.com/questions/40593260/should-i-open-an-idbdatabase-each-time-or-keep-one-instance-open>
+
+TL;DR: it seems fine to `openDB` for every data operation --- which is kind of what I'm already doing. We can probably work with some excessive use of some function like:
+
+```typescript
+function withDb<T>(action: (db: IDBPDatabase) => Promise<T>): Promise<T>;
+```
+
+without worrying about performance.
