@@ -1,0 +1,61 @@
+I was able to insert and delete data to and from an object-store in IndexDB on some DOM button-click event.
+
+# Intro material
+
+- Two Google Developers short videos that are basically the same, and a good guide to the concepts:
+  - <https://www.youtube.com/watch?v=VNFDoawcmNc>
+  - <https://www.youtube.com/watch?v=vCumk1sXHcY>
+- MDN's guide -- it's a map of the IndexedDB landscape: <https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API>
+- Google's `idb` npm package: <https://www.npmjs.com/package/idb>
+  - It has very-strong TypeScript types included in the npm package (up to and including defining the database schema as a type). Together with TypeScript tooling and reading some `.d.ts` source as a poor-man's API docs, it's very helpful in piecing together the parts.
+
+# Process
+
+I first tried to perform some actions on page-load, inside `main.ts`, but I soon realised that I could just as easily put the effects on event-listeners on my buttons.
+
+And so, I have this demo ready:
+
+# Demo
+
+I easily added a new page for holding this experiment. Initially, I ensured that my IndexedDB database (IDBDatabase) for my origin in this browser is empty, either by starting from scratch, or by right-click and deleting the IDBDatabase:
+
+![image](https://user-images.githubusercontent.com/1837369/96577117-ac4c3c00-132f-11eb-9588-8dd588a779c3.png)
+
+As seen, there's nothing to be seen in the "Storage" tab.
+
+Now if I click the "Insert some data" button: after some silence (there's no UI feedback at all)
+
+![image](https://user-images.githubusercontent.com/1837369/96576205-54610580-132e-11eb-9560-916be492e509.png)
+
+We can see that some data appeared:
+
+![image](https://user-images.githubusercontent.com/1837369/96576941-62635600-132f-11eb-8220-9e4884b5db8b.png)
+
+Indeed, some logging appeared in my console as well, indicating that some stuff is happening:
+
+![image](https://user-images.githubusercontent.com/1837369/96577380-0816c500-1330-11eb-912f-4223ce2400fd.png)
+
+```
+Inside openDB.upgrade                                                   idb-fiddle .ts:36:10
+Opened IDBPDatabase: Proxy { <target>: IDBDatabase, <handler>: {…} }    idb-fiddle .ts:61:10
+Using transaction: Proxy { <target>: IDBTransaction, <handler>: {…} }   idb-fiddle .ts:71:10
+Using objectStore: Proxy { <target>: IDBObjectStore, <handler>: {…} }   idb-fiddle .ts:72:10
+About to commit transaction                                             idb-fiddle .ts:76:10
+```
+
+The data matches what I hard-coded in my code:
+
+```typescript
+// src/idb-fiddle.ts
+
+type Thing = {
+  id: string;
+  foo: string;
+  bar: number;
+};
+
+export const things: Thing[] = [
+  { id: 'thing-one', foo: 'foo', bar: 3 },
+  { id: 'other-thing', foo: 'nothing', bar: 3000 },
+];
+```
