@@ -62,6 +62,8 @@ export const things: Thing[] = [
 
 # Planning some integration
 
+## How many `IDBPDatabase` instances, and what shall their lifetimes be?
+
 Since I'm using Redux, state has to be held in the Redux store. How should I handle the `db: IDBPDatabase` instance involved? While I _could_ easily keep a field like `currentDB?: IDBPDatabase` in my `Model` type, but that would make my Model not serialisable, and I lose good Redux properties, which means maybe I shouldn't just do it.
 
 StackOverflow has some discussion about this:
@@ -76,6 +78,14 @@ function withDb<T>(action: (db: IDBPDatabase) => Promise<T>): Promise<T>;
 
 without worrying about performance.
 
+## How does the clearly-stateful IndexedDB fit in to Redux state-management?
+
 Also highly relevant: a discussion about how to handle IndexedDB state, which is state, but seems like it needs to be external to the Redux store:
 
 - <https://stackoverflow.com/questions/33992812/how-to-integrate-redux-with-very-large-data-sets-and-indexeddb/34031497>
+
+## Other state-persisting concerns
+
+Some pages out from this excellent book:
+
+- <https://read.reduxbook.com/markdown/part2/12-clientside-persistance.html>
