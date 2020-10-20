@@ -89,3 +89,23 @@ Also highly relevant: a discussion about how to handle IndexedDB state, which is
 Some pages out from this excellent book:
 
 - <https://read.reduxbook.com/markdown/part2/12-clientside-persistance.html>
+
+## How to run database migrations?
+
+Use a subtle switch-case fall-through on the old version number. Google describes it fairly clearly here:
+
+- <https://developers.google.com/web/ilt/pwa/working-with-indexeddb#using_database_versioning>
+
+```javascript
+var dbPromise = idb.open('test-db7', 2, function(upgradeDb) {
+  switch (upgradeDb.oldVersion) {
+    case 0:
+      upgradeDb.createObjectStore('store', {keyPath: 'name'});
+    case 1:
+      var peopleStore = upgradeDb.transaction.objectStore('store');
+      peopleStore.createIndex('price', 'price');
+  }
+});
+```
+
+As such, the `upgrade(db, oldVersion, newVersion, transaction)` function will be append-only in its source code (must not re-write existing migrations), and is essentially the list of database migrations.
